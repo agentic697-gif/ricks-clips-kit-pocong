@@ -86,8 +86,8 @@ emp = dict(name='emp', bounce='#FBE9C0', body=('#F6CE5A', '#EDBE3E', '#E2AE2C', 
     face=f'<path d="M372,516 C364,560 366,600 374,640 C384,600 386,560 380,516Z" fill="{INK}"/>')
 
 # ---------- pocong: white burial shroud, knot bundle on top of head, pale face, rope ties
-ENV = f'<g transform="rotate(-10 670 880)"><rect x="540" y="790" width="270" height="180" rx="10" fill="#F2E3C2" {SO(12)}/><path d="M540,800 L675,905 L810,800" fill="none" stroke="#8A6A3A" stroke-width="10"/><path d="M540,960 L650,875 M810,960 L700,875" fill="none" stroke="#8A6A3A" stroke-width="7"/><circle cx="675" cy="898" r="30" fill="#B02A30" {SO(8)}/><path d="M662,898 h26 M675,885 v26" stroke="#F2E3C2" stroke-width="7"/></g>'
-ENVUP = f'<g transform="rotate(8 700 470)"><rect x="575" y="385" width="260" height="175" rx="10" fill="#F2E3C2" {SO(12)}/><path d="M575,395 L705,495 L835,395" fill="none" stroke="#8A6A3A" stroke-width="10"/><circle cx="705" cy="488" r="29" fill="#B02A30" {SO(8)}/><path d="M692,488 h26 M705,475 v26" stroke="#F2E3C2" stroke-width="7"/></g>'
+ENV = f'<g transform="rotate(-10 568 875)"><rect x="425" y="780" width="285" height="190" rx="10" fill="#F2E3C2" {SO(12)}/><path d="M425,790 L568,900 L710,790" fill="none" stroke="#8A6A3A" stroke-width="10"/><path d="M425,960 L545,880 M710,960 L590,880" fill="none" stroke="#8A6A3A" stroke-width="7"/><circle cx="568" cy="893" r="31" fill="#B02A30" {SO(8)}/><path d="M555,893 h26 M568,880 v26" stroke="#F2E3C2" stroke-width="7"/></g>'
+ENVUP = f'<g transform="rotate(8 585 472)"><rect x="445" y="380" width="280" height="185" rx="10" fill="#F2E3C2" {SO(12)}/><path d="M445,390 L585,495 L725,390" fill="none" stroke="#8A6A3A" stroke-width="10"/><circle cx="585" cy="488" r="30" fill="#B02A30" {SO(8)}/><path d="M572,488 h26 M585,475 v26" stroke="#F2E3C2" stroke-width="7"/></g>'
 pocong = dict(name='pocong', nobrows=True, bounce='#D8D2C4',
     body=('#FFFFFF', '#F6F2E9', '#E8E1D1', '#CFC5AE', '#B3A78D'),
     clothes=f'<path d="M250,640 C235,800 240,960 262,1110 M370,650 C365,820 368,980 372,1115 M492,640 C508,800 502,960 482,1110" fill="none" stroke="#B9AE94" stroke-width="11" stroke-linecap="round"/>'

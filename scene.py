@@ -109,8 +109,8 @@ for sd in (-1, 1):
         fy = -6 + i * 3.4
         box(f"fence{sd}_{i}", sd * 2.35 - 0.05, sd * 2.35 + 0.05, fy, fy + 0.1, 0, 0.85, M_WOODD)
     beam(f"frail{sd}", (sd * 2.35, -6.2, 0.68), (sd * 2.35, 22.5, 0.68), 0.04, M_WOODD, 7)
-lantern_post("lantA", -2.0, -3.5, h=2.7, side=1)
-lantern_post("lantB", 2.0, 2.5, h=2.7, side=-1)
+lantern_post("lantA", -2.7, -6.5, h=2.7, side=1)
+lantern_post("lantB", 3.0, 5.5, h=2.7, side=-1)
 lantern_post("lantC", -2.0, 9.0, h=2.7, side=1)
 lantern_post("lantD", 2.0, 15.5, h=2.7, side=-1)
 lantern_post("lantE", -2.1, 21.5, h=2.8, side=1)
@@ -140,8 +140,8 @@ BEATS = [
     (299,  (2.9, -6.4, 2.3), (-1.4, 0.6, 1.15), 4, 24),
     (407,  (-3.1, -6.8, 2.6), (0.3, 3.2, 1.2), -4, 23),
     (548,  (1.4, -3.4, 1.85), (3.1, 1.9, 1.25), 5, 26),
-    (690,  (-2.7, 8.6, 2.4), (0.2, 15.5, 1.25), -4, 24),
-    (834,  (2.5, 15.2, 2.2), (0, 21.8, 1.3), 4, 24),
+    (690,  (-3.2, 5.0, 2.6), (0.2, 13.0, 1.2), -4, 24),
+    (834,  (3.0, 12.6, 2.4), (0, 20.8, 1.3), 4, 24),
     (970,  (-1.7, 16.9, 1.95), (0.35, 21.3, 1.35), -3, 26),
     (1070, (0.2, 15.6, 2.1), (0.4, 21.6, 1.3), 0, 25),
 ]
@@ -185,7 +185,7 @@ def hop_travel(ch, f0, f1, p0, p1, hops=None, h=0.34):
 
 poc.place(s, (0, -3.4, 0), facing=1, arms="surat", face="deadpan")
 poc2.place(s, (1.95, 21.75, 0), facing=-1, arms="hang", face="deadpan")
-vilA.place(s, (-3.1, 0.1, 0), facing=1, arms="cheek", face="sus")
+vilA.place(s, (-2.7, -0.4, 0), facing=1, arms="cheek", face="sus")
 vilB.place(s, (3.35, 1.7, 0), facing=-1, arms="hang", face="sus")
 vilC.place(s, (-3.5, 8.2, 0), facing=1, arms="hang", face="sus")
 vilD.place(s, (3.6, 9.7, 0), facing=-1, arms="cheek", face="sus")
