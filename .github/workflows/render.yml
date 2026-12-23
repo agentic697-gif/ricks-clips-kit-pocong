@@ -1,0 +1,97 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [stills, full]
+        default: stills
+jobs:
+  stills:
+    if: inputs.mode == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender libegl1 libgl1 libxkbcommon0 xvfb librsvg2-bin python3-pil python3-numpy ffmpeg fonts-montserrat
+          blender --version | head -1
+      - name: assets + build
+        run: |
+          mkdir -p assets/ch assets/fx
+          cd assets && python3 ../kit-src/kit/cast.py ch && python3 ../kit-src/kit/fx.py && cd ..
+          ls assets/ch | wc -l; ls assets/fx
+          python3 assemble.py
+      - name: render stills
+        run: |
+          blender -b --factory-startup -y -P build.py -- stills uji 1:70,1:220,1:350,1:475,1:600,1:760,1:880,1:1020,1:1130,1:1180 || true
+          ls -la render/; tail -n 50 render/log_*.txt || true
+          test $(ls render/still_*.jpg | wc -l) -eq 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: render/still_*.jpg
+  chunk:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ["0-59", "60-119", "120-179", "180-239", "240-299", "300-359", "360-419", "420-479", "480-539", "540-599", "600-659", "660-719", "720-779", "780-839", "840-899", "900-959", "960-1019", "1020-1079", "1080-1139", "1140-1199"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender libegl1 libgl1 libxkbcommon0 xvfb librsvg2-bin python3-pil python3-numpy ffmpeg fonts-montserrat
+          blender --version | head -1
+      - name: assets + build
+        run: |
+          mkdir -p assets/ch assets/fx
+          cd assets && python3 ../kit-src/kit/cast.py ch && python3 ../kit-src/kit/fx.py && cd ..
+          python3 assemble.py
+      - name: render chunk
+        run: |
+          blender -b --factory-startup -y -P build.py -- anim uji ${{ matrix.chunk }} || true
+          ls -la render/; tail -n 30 render/log_*.txt || true
+          ls render/ch*.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height -of csv=p=0 render/ch*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: render/ch*.mp4
+  final:
+    if: inputs.mode == 'full'
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil python3-numpy ffmpeg fonts-montserrat
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: post + preview + contact sheet
+        run: |
+          ls -la chunks/
+          python3 post.py chunks final.mp4
+          ffmpeg -v error -y -i final.mp4 -vf scale=720:1280 -c:v libx264 -crf 28 -preset medium -c:a aac -b:a 128k -movflags +faststart preview-720p.mp4
+          ffmpeg -v error -y -i final.mp4 -vf "select='eq(n\,70)+eq(n\,220)+eq(n\,350)+eq(n\,475)+eq(n\,600)+eq(n\,760)+eq(n\,880)+eq(n\,1020)+eq(n\,1130)+eq(n\,1180)',scale=360:640,tile=5x2" -vsync vfr -frames:v 1 contact-sheet.jpg
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name -of default=noprint_wrappers=1 final.mp4
+          ffmpeg -i final.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 15
+          md5sum final.mp4 preview-720p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-bundle
+          path: |
+            final.mp4
+            preview-720p.mp4
+            contact-sheet.jpg
