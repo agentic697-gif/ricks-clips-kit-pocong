@@ -130,7 +130,9 @@ mel = [0, 2, 1, 0, 4, 3, 2, 1, 0, 2, 5, 4, 3, 2, 1, 0]
 for i in range(64):
     f0 = scale[mel[i % len(mel)]]; n = int(0.85 * SR); tt = np.arange(n) / SR
     note = (np.sin(2 * np.pi * f0 * tt) + 0.35 * np.sin(2 * np.pi * f0 * 2 * tt)) * np.exp(-tt / 0.38)
-    j = int(i * 0.66 * SR); m = min(n, N - j); music[j:j + m] += note[:m] * 0.5
+    j = int(i * 0.66 * SR)
+    if j >= N: break
+    m = min(n, N - j); music[j:j + m] += note[:m] * 0.5
     if i % 4 == 0:
         bf = scale[mel[i % len(mel)]] / 2; n2 = int(1.6 * SR); tt2 = np.arange(n2) / SR
         bass = np.sin(2 * np.pi * bf * tt2) * np.exp(-tt2 / 0.8)

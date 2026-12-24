@@ -4,8 +4,11 @@ on:
     inputs:
       mode:
         type: choice
-        options: [stills, full]
+        options: [stills, full, post]
         default: stills
+      run_id:
+        type: string
+        default: ''
 jobs:
   stills:
     if: inputs.mode == 'stills'
@@ -64,7 +67,7 @@ jobs:
           name: chunk-${{ matrix.chunk }}
           path: render/ch*.mp4
   final:
-    if: inputs.mode == 'full'
+    if: always() && (inputs.mode == 'full' || inputs.mode == 'post') && (needs.chunk.result == 'success' || inputs.mode == 'post')
     needs: chunk
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -75,10 +78,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq python3-pil python3-numpy ffmpeg fonts-montserrat
       - uses: actions/download-artifact@v4
+        if: inputs.mode == 'full'
         with:
           pattern: chunk-*
           path: chunks
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'post'
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: post + preview + contact sheet
         run: |
           ls -la chunks/
